@@ -10,11 +10,13 @@ class HingeDocsHeader extends StatelessComponent {
 
   @override
   Component build(BuildContext context) => Component.fragment(<Component>[
-    Document.head(children: <Component>[
-      Style(styles: _styles),
-      meta(name: 'theme-color', content: '#008c88'),
-      meta(name: 'og:image', content: 'assets/social-preview.png'),
-    ]),
+    Document.head(
+      children: <Component>[
+        Style(styles: _styles),
+        meta(name: 'theme-color', content: '#008c88'),
+        meta(name: 'og:image', content: 'assets/social-preview.png'),
+      ],
+    ),
     header(classes: 'hinge-header', <Component>[
       const SidebarToggleButton(),
       a(
@@ -30,7 +32,9 @@ class HingeDocsHeader extends StatelessComponent {
         classes: 'hinge-links',
         attributes: const {'aria-label': 'Primary navigation'},
         <Component>[
-          a(href: 'guides/getting-started', <Component>[const Component.text('Guides')]),
+          a(href: 'guides/getting-started', <Component>[
+            const Component.text('Guides'),
+          ]),
           a(
             href: 'https://pub.dev/packages/dual_screen_hinge',
             attributes: const {'target': '_blank', 'rel': 'noreferrer'},
@@ -54,8 +58,12 @@ class HingeDocsHeader extends StatelessComponent {
       padding: Padding.symmetric(horizontal: 1.rem, vertical: .25.rem),
       alignItems: AlignItems.center,
       gap: Gap.column(1.rem),
-      border: Border.only(bottom: BorderSide(color: const Color('#0f766e2a'), width: 1.px)),
-      backgroundColor: const Color('color-mix(in srgb, var(--background) 90%, transparent)'),
+      border: Border.only(
+        bottom: BorderSide(color: const Color('#0f766e2a'), width: 1.px),
+      ),
+      backgroundColor: const Color(
+        'color-mix(in srgb, var(--background) 90%, transparent)',
+      ),
     ),
     css('.hinge-brand').styles(
       display: Display.inlineFlex,
@@ -65,7 +73,11 @@ class HingeDocsHeader extends StatelessComponent {
       fontWeight: FontWeight.w700,
       textDecoration: TextDecoration.none,
     ),
-    css('.hinge-brand img').styles(width: 2.8.rem, height: 2.8.rem, raw: const {'object-fit': 'contain'}),
+    css('.hinge-brand img').styles(
+      width: 2.8.rem,
+      height: 2.8.rem,
+      raw: const {'object-fit': 'contain'},
+    ),
     css('.hinge-links').styles(
       display: Display.flex,
       alignItems: AlignItems.center,
@@ -78,7 +90,9 @@ class HingeDocsHeader extends StatelessComponent {
       radius: BorderRadius.circular(.45.rem),
       textDecoration: TextDecoration.none,
     ),
-    css('.hinge-links > a:hover').styles(backgroundColor: const Color('#0d948818')),
+    css(
+      '.hinge-links > a:hover',
+    ).styles(backgroundColor: const Color('#0d948818')),
     css.media(MediaQuery.all(maxWidth: 640.px), <StyleRule>[
       css('.hinge-links > a').styles(display: Display.none),
     ]),
@@ -109,11 +123,14 @@ class HingeDocsSidebar extends StatelessComponent {
     return Sidebar(
       currentRoute: route.isEmpty ? './' : route,
       groups: <SidebarGroup>[
-        const SidebarGroup(links: <SidebarLink>[SidebarLink(text: 'Overview', href: './')]),
+        const SidebarGroup(
+          links: <SidebarLink>[SidebarLink(text: 'Overview', href: './')],
+        ),
         SidebarGroup(
           title: 'Guides',
           links: <SidebarLink>[
-            for (final link in links) SidebarLink(text: link.title, href: link.href),
+            for (final link in links)
+              SidebarLink(text: link.title, href: link.href),
           ],
         ),
       ],

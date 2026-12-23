@@ -28,13 +28,23 @@ class _HingeSimulatorState extends State<HingeSimulator> {
         div(classes: 'sim-stage', <Component>[
           div(
             classes: 'sim-panel sim-left',
-            styles: Styles(raw: {'transform': 'perspective(700px) rotateY(${(180 - angle) / 2}deg)'}),
+            styles: Styles(
+              raw: {
+                'transform':
+                    'perspective(700px) rotateY(${(180 - angle) / 2}deg)',
+              },
+            ),
             <Component>[const Component.text('Flutter')],
           ),
           div(classes: 'sim-hinge', <Component>[]),
           div(
             classes: 'sim-panel sim-right',
-            styles: Styles(raw: {'transform': 'perspective(700px) rotateY(-${(180 - angle) / 2}deg)'}),
+            styles: Styles(
+              raw: {
+                'transform':
+                    'perspective(700px) rotateY(-${(180 - angle) / 2}deg)',
+              },
+            ),
             <Component>[const Component.text('Native')],
           ),
         ]),
@@ -50,7 +60,9 @@ class _HingeSimulatorState extends State<HingeSimulator> {
         ),
         pre(<Component>[
           code(<Component>[
-            Component.text('{ "hingeAngle": ${angle.round()}, "posture": "$posture" }'),
+            Component.text(
+              '{ "hingeAngle": ${angle.round()}, "posture": "$posture" }',
+            ),
           ]),
         ]),
       ],
@@ -88,8 +100,18 @@ class _HingeSimulatorState extends State<HingeSimulator> {
         'transform-origin': 'center center',
       },
     ),
-    css('.sim-left').styles(raw: const {'border-radius': '.8rem 0 0 .8rem', 'transform-origin': 'right center'}),
-    css('.sim-right').styles(raw: const {'border-radius': '0 .8rem .8rem 0', 'transform-origin': 'left center'}),
+    css('.sim-left').styles(
+      raw: const {
+        'border-radius': '.8rem 0 0 .8rem',
+        'transform-origin': 'right center',
+      },
+    ),
+    css('.sim-right').styles(
+      raw: const {
+        'border-radius': '0 .8rem .8rem 0',
+        'transform-origin': 'left center',
+      },
+    ),
     css('.sim-hinge').styles(
       width: .55.rem,
       height: 10.2.rem,
@@ -97,8 +119,15 @@ class _HingeSimulatorState extends State<HingeSimulator> {
       backgroundColor: const Color('#22d3ee'),
       raw: const {'box-shadow': '0 0 1rem #22d3ee88'},
     ),
-    css('.hinge-simulator label').styles(display: Display.block, fontWeight: FontWeight.w700, textAlign: TextAlign.center),
-    css('.hinge-simulator input').styles(width: 100.percent, margin: Margin.symmetric(vertical: .8.rem)),
+    css('.hinge-simulator label').styles(
+      display: Display.block,
+      fontWeight: FontWeight.w700,
+      textAlign: TextAlign.center,
+    ),
+    css('.hinge-simulator input').styles(
+      width: 100.percent,
+      margin: Margin.symmetric(vertical: .8.rem),
+    ),
     css('.hinge-simulator pre').styles(margin: Margin.zero),
   ];
 }

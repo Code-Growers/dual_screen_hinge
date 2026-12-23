@@ -10,7 +10,6 @@ One-time repository setup:
 2. Set **Source** to **GitHub Actions**.
 3. Rerun **Publish documentation**, or push another change under `website/`.
 
-The workflow uses Node 24-compatible first-party actions. `upload-pages-artifact`
-is pinned to its current v4 release; its bundled artifact dependency may still
-emit a deprecation notice until that upstream composite action publishes a
-Node 24-native release.
+The workflow uses Node 24-compatible first-party actions and the same Dart SDK as
+the `docs` job in `ci.yml`. Keep the two in step: the locked website dependencies
+need Dart 3.13.

@@ -32,7 +32,10 @@ void main() {
       ],
       theme: ContentTheme(
         primary: ThemeColor(ThemeColors.teal.$600, dark: ThemeColors.teal.$300),
-        background: ThemeColor(ThemeColors.slate.$50, dark: ThemeColors.slate.$950),
+        background: ThemeColor(
+          ThemeColors.slate.$50,
+          dark: ThemeColors.slate.$950,
+        ),
       ),
     ),
   );

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:dual_screen_hinge/dual_screen_hinge.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FoldVisualizer extends StatelessWidget {
   const FoldVisualizer({required this.angle, super.key});

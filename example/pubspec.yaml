@@ -4,13 +4,14 @@ publish_to: 'none'
 version: 0.1.0+1
 
 environment:
-  sdk: '>=3.10.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'
 
 dependencies:
   dual_screen_hinge:
     path: ../
   flutter:
     sdk: flutter
+  material_ui: ^1.0.0
 
 dev_dependencies:
   flutter_lints: ^6.0.0

@@ -45,4 +45,14 @@ void main() {
     expect(text, contains('verticalBarEdge'));
     expect(text, contains('windowPlacement'));
   });
+
+  test('only the deploy job of the Pages workflow has write permissions', () {
+    final text = File('../.github/workflows/pages.yml').readAsStringSync();
+    final parts = text.split('\n  deploy:\n');
+    expect(parts, hasLength(2));
+    expect(parts.first, contains('permissions:\n  contents: read\n'));
+    expect(parts.first, isNot(contains(': write')));
+    expect(parts.last, contains('pages: write'));
+    expect(parts.last, contains('id-token: write'));
+  });
 }

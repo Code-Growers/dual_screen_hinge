@@ -5,34 +5,34 @@ packages:
     dependency: transitive
     description:
       name: _fe_analyzer_shared
-      sha256: a49d6cf99e8d8e7a8e93668d09ced0bbdb954d0b4fccc2f5f9241c6b87fad95c
+      sha256: "382eb47d696a0c17fe583f2542aa5492e0d52573c817d9e3ad626a02844e5a4e"
       url: "https://pub.dev"
     source: hosted
-    version: "99.0.0"
+    version: "112.0.0"
   analysis_server_plugin:
     dependency: transitive
     description:
       name: analysis_server_plugin
-      sha256: "3960b28ee740004df39f85d5ebfc91785f7a90e51fd7c9a185e86a36b2f581b4"
+      sha256: ebffc6cd865b3957ab1a149d956cd4ea5ce85d7f7b1976066c89aa9872173365
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.14"
+    version: "0.3.27"
   analyzer:
     dependency: transitive
     description:
       name: analyzer
-      sha256: "663efa951fb8a45e06f491223a604c93820598f20e6a99c25617a1576065e8b7"
+      sha256: "6efeb296e805e7e4b67d1685193ffb6a34eb39486b16bdfc8e38b31e59ccb946"
       url: "https://pub.dev"
     source: hosted
-    version: "12.1.0"
+    version: "14.8.0"
   analyzer_plugin:
     dependency: transitive
     description:
       name: analyzer_plugin
-      sha256: "0057a98d64d7bb872b0c87dff6e73d2c2d80c77156e7a03f127a26f8aa240649"
+      sha256: "27c18c8f871d9deb1069d57c55e74884a4b48bf6b2226f73148da5da588d7e64"
       url: "https://pub.dev"
     source: hosted
-    version: "0.14.8"
+    version: "0.14.21"
   archive:
     dependency: transitive
     description:
@@ -77,10 +77,10 @@ packages:
     dependency: transitive
     description:
       name: build
-      sha256: "45d14a0fb23e018d8287c32fc98d726ce466b231928ed9b9200f29bd3ccd39ae"
+      sha256: "8a5c5761af8e31748bba3c82f68925ace40f3225c3eea25be9beb57eca7cd7a8"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.7"
+    version: "4.0.11"
   build_config:
     dependency: transitive
     description:
@@ -101,18 +101,18 @@ packages:
     dependency: "direct dev"
     description:
       name: build_runner
-      sha256: "5367e521935b102bdf1e735d2aab461e36b2edca6517662d088dd04cc39f8d16"
+      sha256: a581a6d03ec933e3b62006be78a7ccdd3bc26403c2d2c8130a7ee3ee94a8e2c0
       url: "https://pub.dev"
     source: hosted
-    version: "2.15.1"
+    version: "2.16.2+1"
   build_web_compilers:
     dependency: "direct dev"
     description:
       name: build_web_compilers
-      sha256: ef4bc35e0e335f8520692a333b872446697adce0618cf23c3084715ace641721
+      sha256: f96edadeda5c87d08f1fa2f3c42894a873c376045c80ead61b52041a37a311f5
       url: "https://pub.dev"
     source: hosted
-    version: "4.8.5"
+    version: "4.10.0"
   built_collection:
     dependency: transitive
     description:
@@ -245,10 +245,10 @@ packages:
     dependency: transitive
     description:
       name: dart_style
-      sha256: a4c1ccfee44c7e75ed80484071a5c142a385345e658fd8bd7c4b5c97e7198f98
+      sha256: a0e4f65339b31eb6a9e6a12e14b4682a48d46fbc54a82f4a702396fbdbac63a7
       url: "https://pub.dev"
     source: hosted
-    version: "3.1.8"
+    version: "3.1.14"
   fbh_front_matter:
     dependency: transitive
     description:
@@ -313,14 +313,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.2"
-  hotreloader:
-    dependency: transitive
-    description:
-      name: hotreloader
-      sha256: "66871df468fc24eee81f1a0a7cb98acc104716f9b7376d355437b48d633c4ebf"
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.4.0"
   html:
     dependency: transitive
     description:
@@ -381,50 +373,50 @@ packages:
     dependency: "direct main"
     description:
       name: jaspr
-      sha256: ce9fa2b852a07d538d39c3cf45487184a24a5d329a5c5ec2de47f251995be6aa
+      sha256: "3a4fb511e1ba9c9f9f7dbeced8cdd19c342e47f489b88c35d03129c574aae878"
       url: "https://pub.dev"
     source: hosted
-    version: "0.23.4"
+    version: "0.24.0-beta.3"
   jaspr_builder:
     dependency: "direct dev"
     description:
       name: jaspr_builder
-      sha256: "470ab4f3659e04c5562d68df1904c08e0fb91678e57c90d9583143ec320d2375"
+      sha256: "53fa2d8ad6de5211d46c9e821f70017eca12be7d2d0a58368f96ffc13d8fc7b0"
       url: "https://pub.dev"
     source: hosted
-    version: "0.23.4"
+    version: "0.24.0-beta.3"
   jaspr_content:
     dependency: "direct main"
     description:
       name: jaspr_content
-      sha256: e47a73beb419cdbd54f92621d9d65e38c245767165fb0a6bead2b865ea778492
+      sha256: "5c47eb25565a1c0b59f2cbd2e4af9a0194a4fdc91b202ecc935d188017ea037f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.4"
+    version: "0.6.0-beta.2"
   jaspr_lints:
     dependency: "direct dev"
     description:
       name: jaspr_lints
-      sha256: f898e09c2e398c515c9151b5596285429695fad930ffedde1591ea01176b56d5
+      sha256: "7f4368b19a9419699d4500aa60b4297f90c67352538527d1541a588fc3211b11"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.2"
+    version: "0.8.0-beta.0"
   jaspr_router:
     dependency: transitive
     description:
       name: jaspr_router
-      sha256: "5c9347395d75e501f02e79469eb588534ae306db6fa556c8f26421381ac6cba7"
+      sha256: c8363d60b34925be067e3d0ec32199803726c993d5aac79de92440da7cbd1ce1
       url: "https://pub.dev"
     source: hosted
-    version: "0.9.0"
+    version: "0.10.0-beta.3"
   jaspr_test:
     dependency: "direct dev"
     description:
       name: jaspr_test
-      sha256: "60a5e954039ef4af485bcb51d5613f76c072e94eebb85e28b5921d22214fa1ed"
+      sha256: c552fba1fabcdec605ad54c434dc620f8e0952dca400612ed4cc40e3acf6e6a5
       url: "https://pub.dev"
     source: hosted
-    version: "0.23.4"
+    version: "0.24.0-beta.3"
   json_annotation:
     dependency: transitive
     description:
@@ -449,6 +441,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.6.1"
+  listen:
+    dependency: transitive
+    description:
+      name: listen
+      sha256: "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   logging:
     dependency: transitive
     description:
@@ -497,14 +497,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.5"
-  node_preamble:
-    dependency: transitive
-    description:
-      name: node_preamble
-      sha256: "6e7eac89047ab8a8d26cf16127b5ed26de65209847630400f9aefd7cd5c730db"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.2"
   package_config:
     dependency: transitive
     description:
@@ -657,6 +649,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.10.2"
+  sse:
+    dependency: transitive
+    description:
+      name: sse
+      sha256: a9a804dbde8bfd369da3b4aa241d44d63a6486a97388c54ec166073d88c52302
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.2.0"
   stack_trace:
     dependency: transitive
     description:
@@ -709,26 +709,26 @@ packages:
     dependency: "direct dev"
     description:
       name: test
-      sha256: ca578dc12bb8b2f40b67b7d3bd2fac4f31c01a6ff7130a14e2597b919934507f
+      sha256: "832518d26b7dd905f033a88a98b27d1dcdccbe033cb67503a4f6b944ca4f042c"
       url: "https://pub.dev"
     source: hosted
-    version: "1.31.1"
+    version: "1.34.0"
   test_api:
     dependency: transitive
     description:
       name: test_api
-      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+      sha256: "66fba8bafcac29831bcc317f93836447cdf6dc24da57d773d0be5665f5d8d544"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.12"
+    version: "0.7.16"
   test_core:
     dependency: transitive
     description:
       name: test_core
-      sha256: d2e98ec12998368dc59ddd47ab709f2cd55acd6b66dc7db764455a44082f4bc5
+      sha256: "90e3f37f3a08b6932e6029425fd0216a25ca971d599723d4d00b58708c0486f6"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.18"
+    version: "0.6.22"
   timezone:
     dependency: transitive
     description:
@@ -826,4 +826,4 @@ packages:
     source: hosted
     version: "2.2.4"
 sdks:
-  dart: ">=3.13.0-107.0.dev <3.14.0-z"
+  dart: ">=3.14.0 <3.15.0-z"

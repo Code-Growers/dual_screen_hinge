@@ -12,4 +12,4 @@ One-time repository setup:
 
 The workflow uses Node 24-compatible first-party actions and the same Dart SDK as
 the `docs` job in `ci.yml`. Keep the two in step: the locked website dependencies
-need Dart 3.13.
+need Dart 3.14.

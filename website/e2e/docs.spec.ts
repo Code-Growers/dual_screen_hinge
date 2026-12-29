@@ -9,6 +9,11 @@ test('docs load with responsive navigation and interactive simulator', async ({ 
   await slider.fill('45');
   await expect(page.getByText('45° · halfOpened')).toBeVisible();
   await expect(page.getByText(/"hingeAngle": 45/)).toBeVisible();
+
+  // The page keeps its styles after the client code has started.
+  await expect(page.locator('.hinge-brand img')).toHaveCSS('object-fit', 'contain');
+  await expect(page.locator('.sidebar')).toHaveCSS('font-size', '14px');
+  await expect(page.locator('.sim-stage')).toHaveCSS('display', 'flex');
 });
 
 test('dark mode and guide routes work under the GitHub Pages base path', async ({ page }) => {

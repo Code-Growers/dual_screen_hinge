@@ -42,6 +42,7 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ),
   },
   styles: () => [
+    ..._hinge_simulator.HingeSimulator.styles,
     ..._callout.Callout.styles,
     ..._theme_toggle.ThemeToggleState.styles,
   ],

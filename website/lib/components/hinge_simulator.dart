@@ -7,69 +7,10 @@ class HingeSimulator extends StatefulComponent {
 
   @override
   State<HingeSimulator> createState() => _HingeSimulatorState();
-}
 
-class _HingeSimulatorState extends State<HingeSimulator> {
-  double angle = 110;
-
-  String get posture => switch (angle) {
-    <= 2 => 'closed',
-    >= 178 => 'flat',
-    _ => 'halfOpened',
-  };
-
-  @override
-  Component build(BuildContext context) => Component.fragment(<Component>[
-    Document.head(children: <Component>[Style(styles: _styles)]),
-    section(
-      classes: 'hinge-simulator',
-      attributes: const {'aria-label': 'Interactive hinge-angle simulator'},
-      <Component>[
-        div(classes: 'sim-stage', <Component>[
-          div(
-            classes: 'sim-panel sim-left',
-            styles: Styles(
-              raw: {
-                'transform':
-                    'perspective(700px) rotateY(${(180 - angle) / 2}deg)',
-              },
-            ),
-            <Component>[const Component.text('Flutter')],
-          ),
-          div(classes: 'sim-hinge', <Component>[]),
-          div(
-            classes: 'sim-panel sim-right',
-            styles: Styles(
-              raw: {
-                'transform':
-                    'perspective(700px) rotateY(-${(180 - angle) / 2}deg)',
-              },
-            ),
-            <Component>[const Component.text('Native')],
-          ),
-        ]),
-        label(htmlFor: 'hinge-angle', <Component>[
-          Component.text('${angle.round()}° · $posture'),
-        ]),
-        input<double>(
-          id: 'hinge-angle',
-          type: InputType.range,
-          value: angle.toString(),
-          attributes: const {'min': '0', 'max': '180', 'step': '1'},
-          onInput: (value) => setState(() => angle = value),
-        ),
-        pre(<Component>[
-          code(<Component>[
-            Component.text(
-              '{ "hingeAngle": ${angle.round()}, "posture": "$posture" }',
-            ),
-          ]),
-        ]),
-      ],
-    ),
-  ]);
-
-  static final List<StyleRule> _styles = <StyleRule>[
+  // Not in Document.head: in the browser that removes the other styles of the page.
+  @css
+  static List<StyleRule> get styles => <StyleRule>[
     css('.hinge-simulator').styles(
       padding: Padding.all(1.4.rem),
       margin: Margin.symmetric(vertical: 1.5.rem),
@@ -130,4 +71,62 @@ class _HingeSimulatorState extends State<HingeSimulator> {
     ),
     css('.hinge-simulator pre').styles(margin: Margin.zero),
   ];
+}
+
+class _HingeSimulatorState extends State<HingeSimulator> {
+  double angle = 110;
+
+  String get posture => switch (angle) {
+    <= 2 => 'closed',
+    >= 178 => 'flat',
+    _ => 'halfOpened',
+  };
+
+  @override
+  Component build(BuildContext context) => section(
+    classes: 'hinge-simulator',
+    attributes: const {'aria-label': 'Interactive hinge-angle simulator'},
+    <Component>[
+      div(classes: 'sim-stage', <Component>[
+        div(
+          classes: 'sim-panel sim-left',
+          styles: Styles(
+            raw: {
+              'transform':
+                  'perspective(700px) rotateY(${(180 - angle) / 2}deg)',
+            },
+          ),
+          <Component>[const Component.text('Flutter')],
+        ),
+        div(classes: 'sim-hinge', <Component>[]),
+        div(
+          classes: 'sim-panel sim-right',
+          styles: Styles(
+            raw: {
+              'transform':
+                  'perspective(700px) rotateY(-${(180 - angle) / 2}deg)',
+            },
+          ),
+          <Component>[const Component.text('Native')],
+        ),
+      ]),
+      label(htmlFor: 'hinge-angle', <Component>[
+        Component.text('${angle.round()}° · $posture'),
+      ]),
+      input<double>(
+        id: 'hinge-angle',
+        type: InputType.range,
+        value: angle.toString(),
+        attributes: const {'min': '0', 'max': '180', 'step': '1'},
+        onInput: (value) => setState(() => angle = value),
+      ),
+      pre(<Component>[
+        code(<Component>[
+          Component.text(
+            '{ "hingeAngle": ${angle.round()}, "posture": "$posture" }',
+          ),
+        ]),
+      ]),
+    ],
+  );
 }

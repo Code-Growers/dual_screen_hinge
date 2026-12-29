@@ -14,7 +14,7 @@ description: Install the plugin, listen to snapshots, and check capabilities.
 
 ```yaml
 dependencies:
-  dual_screen_hinge: ^0.2.0
+  dual_screen_hinge: ^1.1.0
 ```
 
 ## Listen

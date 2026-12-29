@@ -90,9 +90,8 @@ class HingeDocsHeader extends StatelessComponent {
       radius: BorderRadius.circular(.45.rem),
       textDecoration: TextDecoration.none,
     ),
-    css(
-      '.hinge-links > a:hover',
-    ).styles(backgroundColor: const Color('#0d948818')),
+    css('.hinge-links > a:hover')
+        .styles(backgroundColor: const Color('#0d948818')),
     css.media(MediaQuery.all(maxWidth: 640.px), <StyleRule>[
       css('.hinge-links > a').styles(display: Display.none),
     ]),

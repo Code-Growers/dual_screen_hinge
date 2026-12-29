@@ -29,19 +29,29 @@ import 'package:jaspr_content/components/theme_toggle.dart'
 ///   runApp(...);
 /// }
 /// ```
-ClientOptions get defaultClientOptions => ClientOptions(
-  clients: {
-    'hinge_simulator': ClientLoader(
-      (p) => _hinge_simulator.HingeSimulator(),
-      loader: _hinge_simulator.loadLibrary,
-    ),
-    'jaspr_content:sidebar_toggle_button': ClientLoader(
-      (p) => _sidebar_toggle_button.SidebarToggleButton(),
-      loader: _sidebar_toggle_button.loadLibrary,
-    ),
-    'jaspr_content:theme_toggle': ClientLoader(
-      (p) => _theme_toggle.ThemeToggle(),
-      loader: _theme_toggle.loadLibrary,
-    ),
-  },
-);
+ClientOptions get defaultClientOptions => ClientOptions(clients: _$clients);
+
+// A top-level function, so hot reload picks up added or removed clients.
+Map<String, ClientLoader> _$clients() => {
+  'hinge_simulator': ClientLoader(
+    (p) => _hinge_simulator.HingeSimulator(),
+    loader: _hinge_simulator.loadLibrary,
+    libraryId: kDebugMode
+        ? 'package:dual_screen_hinge_website/components/hinge_simulator.dart'
+        : null,
+  ),
+  'jaspr_content:sidebar_toggle_button': ClientLoader(
+    (p) => _sidebar_toggle_button.SidebarToggleButton(),
+    loader: _sidebar_toggle_button.loadLibrary,
+    libraryId: kDebugMode
+        ? 'package:jaspr_content/components/sidebar_toggle_button.dart'
+        : null,
+  ),
+  'jaspr_content:theme_toggle': ClientLoader(
+    (p) => _theme_toggle.ThemeToggle(),
+    loader: _theme_toggle.loadLibrary,
+    libraryId: kDebugMode
+        ? 'package:jaspr_content/components/theme_toggle.dart'
+        : null,
+  ),
+};

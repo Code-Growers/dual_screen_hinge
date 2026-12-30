@@ -15,11 +15,19 @@ const types = {
 
 createServer(async (request, response) => {
   try {
-    let pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
-    if (pathname.startsWith(prefix)) pathname = pathname.slice(prefix.length) || '/';
-    let file = normalize(join(root, pathname));
+    // Like GitHub Pages: nothing outside the base path, and folders end with a slash.
+    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    if (pathname !== prefix && !pathname.startsWith(`${prefix}/`)) throw new Error('Outside the site');
+    let file = normalize(join(root, pathname.slice(prefix.length)));
     if (!file.startsWith(root)) throw new Error('Invalid path');
-    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    if ((await stat(file)).isDirectory()) {
+      if (!pathname.endsWith('/')) {
+        response.writeHead(301, { location: `${pathname}/` });
+        response.end();
+        return;
+      }
+      file = join(file, 'index.html');
+    }
     const body = await readFile(file);
     response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
     response.end(body);

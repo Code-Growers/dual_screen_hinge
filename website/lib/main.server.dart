@@ -7,6 +7,7 @@ import 'package:jaspr_content/theme.dart';
 
 import 'components/docs_chrome.dart';
 import 'components/hinge_simulator.dart';
+import 'components/page_contents.dart';
 import 'main.server.options.dart';
 
 void main() {
@@ -15,7 +16,7 @@ void main() {
     ContentApp(
       templateEngine: MustacheTemplateEngine(),
       parsers: const <PageParser>[MarkdownParser()],
-      extensions: const <PageExtension>[TableOfContentsExtension()],
+      extensions: const <PageExtension>[PageContentsExtension()],
       components: <CustomComponent>[
         Callout(),
         CustomComponent(

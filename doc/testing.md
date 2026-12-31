@@ -31,7 +31,7 @@ iOS 27.1 checks instead of skipping them:
 (cd example && flutter test integration_test -d "iPhone Duo" --dart-define=EXPECT_IPHONE_DUO=true)
 ```
  Xcode 27.1 requires a deployment
-target of iOS 15 or later for apps; the plugin itself still compiles for iOS 13.
+target of iOS 15 or later, which is also the plugin's minimum.
 
 Use an Android foldable emulator to exercise folds and Window Area sessions.
 Test a physical book-style fold, flip, and dual-panel device before release.

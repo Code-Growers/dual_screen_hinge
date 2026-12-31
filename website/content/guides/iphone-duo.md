@@ -4,7 +4,7 @@ description: Hinge telemetry, reserved regions, adaptive layout, and build requi
 ---
 
 Compile with Xcode 27 for hinge telemetry and Xcode 27.1 for reserved-region
-geometry. The package remains safe on iOS 13–26 and older SDK builds through
+geometry. The package remains safe on iOS 15–26 and older SDK builds through
 availability checks and unsupported providers.
 
 `UIHingeInteraction` supplies continuous angle and status. Apple reports
@@ -74,7 +74,7 @@ don't follow on their own, so the plugin reports two values:
   vertical controls.
 - `windowPlacement` says which horizontal screen edges the Flutter window
   touches: `full` when it spans the screen width, `left` or `right` in Split
-  View, and `unknown` when it touches neither. It works on iOS 13 and later.
+  View, and `unknown` when it touches neither. It works on iOS 15 and later.
 
 Both are physical left and right in the current orientation, matching Flutter's
 `EdgeInsets` and `Positioned`. UIKit reports the bar edge as leading or

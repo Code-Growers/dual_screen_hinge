@@ -5,16 +5,16 @@ description: Install the plugin, listen to snapshots, and check capabilities.
 
 ## Requirements
 
-- Flutter 3.38+ and Dart 3.10+
+- Flutter 3.47+ and Dart 3.13+
 - Android API 21+; hinge sensor requires API 30+ when hardware exposes it
-- iOS 13+; iPhone Duo hinge telemetry requires Xcode 27 and reserved-region
+- iOS 15+; iPhone Duo hinge telemetry requires Xcode 27 and reserved-region
   geometry requires Xcode 27.1
 
 ## Install
 
 ```yaml
 dependencies:
-  dual_screen_hinge: ^1.1.0
+  dual_screen_hinge: ^1.2.0
 ```
 
 ## Listen

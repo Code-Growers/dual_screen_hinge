@@ -246,6 +246,9 @@ enum ReservedRegionProviderFactory {
 
 private final class TraitObserverView: UIView {
   var onGeometryChange: (() -> Void)?
+  /// Queries the reserved regions during layout. UIKit then tracks them and
+  /// lays this view out again when they change, even without a hinge update.
+  var trackReservedRegions: (() -> Void)?
 
   override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
     super.traitCollectionDidChange(previousTraitCollection)
@@ -255,6 +258,7 @@ private final class TraitObserverView: UIView {
 
   override func layoutSubviews() {
     super.layoutSubviews()
+    trackReservedRegions?()
     onGeometryChange?()
   }
 
@@ -360,6 +364,7 @@ final class DualScreenStreamHandler: NSObject, FlutterStreamHandler {
     observer.accessibilityElementsHidden = true
     observerView = observer
     hostView.addSubview(observer)
+    observer.trackReservedRegions = { [weak self] in _ = self?.reservedRegions() }
     observer.onGeometryChange = { [weak self] in self?.scheduleGeometryUpdate() }
     VerticalBarEdgeReader.observeChanges(on: observer) { [weak observer] in
       observer?.onGeometryChange?()
@@ -421,6 +426,7 @@ final class DualScreenStreamHandler: NSObject, FlutterStreamHandler {
   private func tearDown() {
     removeWindowObserver()
     provider.stop()
+    observerView?.trackReservedRegions = nil
     observerView?.onGeometryChange = nil
     observerView?.removeFromSuperview()
     observerView = nil

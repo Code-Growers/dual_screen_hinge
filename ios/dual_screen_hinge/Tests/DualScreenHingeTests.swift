@@ -1,5 +1,30 @@
+import Observation
 import XCTest
 @testable import dual_screen_hinge
+
+#if DEBUG
+/// UIKit tracks observable values that a view reads in `layoutSubviews()` and
+/// lays that view out again when they change, as it does for reserved regions.
+@available(iOS 17.0, *)
+@Observable
+final class ObservableReservedRegionProvider: ReservedRegionProviding {
+  var isDivisionActive = true
+  @ObservationIgnored private(set) var queryCount = 0
+
+  var isSupported: Bool { true }
+
+  func regions(in view: UIView) -> [ReservedRegionSample] {
+    queryCount += 1
+    return [
+      ReservedRegionSample(
+        bounds: CGRect(x: 400, y: 0, width: 40, height: 900),
+        kind: "division",
+        isActive: isDivisionActive
+      ),
+    ]
+  }
+}
+#endif
 
 final class DualScreenHingeTests: XCTestCase {
   func testNativeStatusMapping() {
@@ -283,5 +308,126 @@ final class DualScreenHingeTests: XCTestCase {
     XCTAssertEqual(events.count, countAfterFirstSample)
     XCTAssertNil(handler.onCancel(withArguments: nil))
   }
+
+  /// The hinge reports 180 degrees before UIKit switches the division off, so
+  /// the last hinge update can still carry an active fold.
+  @MainActor
+  func testRegionChangeAfterLastHingeSampleReachesTheSink() throws {
+    guard #available(iOS 26.0, *) else {
+      throw XCTSkip("Observation tracking in layoutSubviews needs iOS 26.")
+    }
+    let session = RegionSession()
+    session.hingeProvider.send(angle: 180, status: "fullyOpen")
+    session.settle()
+    XCTAssertEqual(session.events.last?["posture"] as? String, "flat")
+    XCTAssertEqual((session.events.last?["displayFeatures"] as? [Any])?.count, 1)
+    let countAtRest = session.events.count
+
+    session.regionProvider.isDivisionActive = false
+    session.settle()
+
+    XCTAssertEqual(session.events.count, countAtRest + 1)
+    XCTAssertEqual((session.events.last?["displayFeatures"] as? [Any])?.count, 0)
+    let regions = session.events.last?["reservedRegions"] as? [[String: Any]]
+    XCTAssertEqual(regions?.first?["isActive"] as? Bool, false)
+    XCTAssertEqual(session.events.last?["hingeAngle"] as? Double, 180)
+    XCTAssertNil(session.handler.onCancel(withArguments: nil))
+  }
+
+  @MainActor
+  func testLayoutQueriesRegionsWithoutEmitting() throws {
+    guard #available(iOS 17.0, *) else { throw XCTSkip("Observation needs iOS 17.") }
+    let session = RegionSession()
+    session.settle()
+    let countAtRest = session.events.count
+    let queriesAtRest = session.regionProvider.queryCount
+
+    session.regionProvider.isDivisionActive = false
+    session.layOutObserver()
+    XCTAssertEqual(session.regionProvider.queryCount, queriesAtRest + 1)
+    XCTAssertEqual(session.events.count, countAtRest, "Emitted during layout")
+
+    session.settle()
+    XCTAssertEqual(session.events.count, countAtRest + 1)
+    XCTAssertNil(session.handler.onCancel(withArguments: nil))
+  }
+
+  @MainActor
+  func testUnchangedRegionSendsNothingAfterLayout() throws {
+    guard #available(iOS 17.0, *) else { throw XCTSkip("Observation needs iOS 17.") }
+    let session = RegionSession()
+    session.hingeProvider.send(angle: 180, status: "fullyOpen")
+    session.settle()
+    let countAtRest = session.events.count
+
+    for _ in 0..<3 {
+      session.layOutObserver()
+      session.settle()
+    }
+    session.regionProvider.isDivisionActive = true
+    session.settle()
+
+    XCTAssertEqual(session.events.count, countAtRest)
+    // Reading the regions during layout must not cause another layout.
+    let queriesAtRest = session.regionProvider.queryCount
+    session.settle()
+    XCTAssertEqual(session.regionProvider.queryCount, queriesAtRest)
+    XCTAssertNil(session.handler.onCancel(withArguments: nil))
+  }
+
+  @MainActor
+  func testRegionChangeAfterCancelSendsNothing() throws {
+    guard #available(iOS 17.0, *) else { throw XCTSkip("Observation needs iOS 17.") }
+    let session = RegionSession()
+    session.settle()
+    XCTAssertNil(session.handler.onCancel(withArguments: nil))
+    let countAfterCancel = session.events.count
+    let queriesAfterCancel = session.regionProvider.queryCount
+
+    session.regionProvider.isDivisionActive = false
+    session.settle()
+
+    XCTAssertEqual(session.events.count, countAfterCancel)
+    XCTAssertEqual(session.regionProvider.queryCount, queriesAfterCancel)
+  }
   #endif
 }
+
+#if DEBUG
+/// A listening stream handler whose regions change like UIKit's.
+@available(iOS 17.0, *)
+@MainActor
+private final class RegionSession {
+  let hingeProvider = MockHingeProvider()
+  let regionProvider = ObservableReservedRegionProvider()
+  let controller = UIViewController()
+  let handler: DualScreenStreamHandler
+  private(set) var events: [[String: Any]] = []
+
+  init() {
+    controller.loadViewIfNeeded()
+    handler = DualScreenStreamHandler(
+      viewController: controller,
+      provider: hingeProvider,
+      regionProvider: regionProvider
+    )
+    _ = handler.onListen(withArguments: nil) { [weak self] value in
+      if let event = value as? [String: Any] { self?.events.append(event) }
+    }
+  }
+
+  /// Runs pending layout, which only happens for invalidated views, and lets
+  /// the display link deliver.
+  func settle() {
+    for _ in 0..<3 {
+      controller.view.layoutIfNeeded()
+      RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+    }
+  }
+
+  func layOutObserver() {
+    controller.view.subviews.forEach { $0.setNeedsLayout() }
+    controller.view.layoutIfNeeded()
+  }
+}
+#endif

@@ -9,6 +9,10 @@ import 'package:integration_test/integration_test.dart';
 /// hardware) so missing iOS 27.1 support fails instead of being skipped.
 const expectIPhoneDuo = bool.fromEnvironment('EXPECT_IPHONE_DUO');
 
+/// Pass `--dart-define=FOLD_CYCLES=<n>` while something folds and unfolds the
+/// device, for example the loop in `doc/testing.md`. An app cannot fold itself.
+const foldCycles = int.fromEnvironment('FOLD_CYCLES');
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -112,6 +116,53 @@ void main() {
           '${r.isActive ? 'active' : 'inactive'}:${r.bounds}').toList()} '
       'features=${state.displayFeatures.length}',
     );
+  });
+
+  testWidgets('iPhone Duo streams the flat state after a fold', (tester) async {
+    if (foldCycles == 0) {
+      markTestSkipped('Pass FOLD_CYCLES and fold the device from outside.');
+      return;
+    }
+    await tester.pumpWidget(const HingeExampleApp());
+    final events = <DualScreenState>[];
+    final subscription = DualScreenHinge.instance.events.listen(events.add);
+    bool folded(DualScreenState state) =>
+        state.posture == HingePosture.halfOpened &&
+        state.displayFeatures.isNotEmpty;
+    bool flat(DualScreenState state) => state.posture == HingePosture.flat;
+
+    Future<void> pumpUntil(
+      String what,
+      bool Function(DualScreenState) test,
+    ) async {
+      for (var i = 0; i < 300; i++) {
+        if (events.isNotEmpty && test(events.last)) return;
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      fail('Not $what within 15 seconds: ${events.lastOrNull}');
+    }
+
+    try {
+      for (var cycle = 1; cycle <= foldCycles; cycle++) {
+        await pumpUntil('folded in cycle $cycle', folded);
+        await pumpUntil('flat in cycle $cycle', flat);
+        // UIKit switches the division off around the last hinge update.
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        final last = events.last;
+        final current = await DualScreenHinge.instance.currentState();
+        expect(last.posture, HingePosture.flat, reason: 'Folded too early');
+        expect(last.displayFeatures, isEmpty, reason: 'Fold in cycle $cycle');
+        expect(
+          last.reservedRegions.map((r) => (r.kind, r.isActive, r.bounds)),
+          current.reservedRegions.map((r) => (r.kind, r.isActive, r.bounds)),
+          reason: 'Cycle $cycle: the stream missed the last change',
+        );
+      }
+    } finally {
+      await subscription.cancel();
+    }
   });
 
   testWidgets('iPhone Duo inner camera toggles its reserved region', (

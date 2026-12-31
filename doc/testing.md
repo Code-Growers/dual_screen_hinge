@@ -30,6 +30,18 @@ iOS 27.1 checks instead of skipping them:
 ```sh
 (cd example && flutter test integration_test -d "iPhone Duo" --dart-define=EXPECT_IPHONE_DUO=true)
 ```
+
+An app cannot fold its own device. To check the flat state after a fold, add
+`--dart-define=FOLD_CYCLES=100` and fold the simulator from a second terminal
+until the test ends. `mobilecli` ships with the `mobile-mcp` npm package:
+
+```sh
+while true; do
+  mobilecli device fold 120 --device "$UDID"; sleep 1.2
+  mobilecli device fold open --device "$UDID"; sleep 1.2
+done
+```
+
  Xcode 27.1 requires a deployment
 target of iOS 15 or later, which is also the plugin's minimum.
 

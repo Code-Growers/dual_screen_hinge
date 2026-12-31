@@ -12,7 +12,9 @@ bound to the owning Flutter engine rather than stream listeners.
 iOS attaches a transparent, noninteractive observer view to the Flutter view
 controller. A `HingeProviding` adapter owns `UIHingeInteraction`, while a
 separately guarded `ReservedRegionProviding` adapter reads iOS 27.1 division
-and camera regions. Region and window-scene evidence take precedence over size
+and camera regions. The observer view reads them in `layoutSubviews()`, so
+UIKit lays it out again when they change; the next display frame then sends the
+new state. Region and window-scene evidence take precedence over size
 classes for screen role; ambiguous multitasking layouts remain unknown. The
 unsupported providers are used with older SDKs/runtimes and non-foldable
 hardware.

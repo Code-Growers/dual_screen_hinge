@@ -1,3 +1,10 @@
+## 1.2.1
+
+- Fix the iPhone Duo event stream missing the last change after unfolding: when UIKit switched the `division` region off just after the last hinge update, `events` kept reporting an active region and a fold in `displayFeatures` until something else changed. `currentState()` was not affected.
+- Read the reserved regions in the observer view's `layoutSubviews()`, so UIKit reports every change. This also keeps `windowPlacement` current when a window moves without resizing.
+- The Dart API and the wire format do not change.
+- Validated on the iOS 27.3 iPhone Duo simulator with a scripted fold to 120 degrees and back: 0 of 300 cycles ended with a stale event, in portrait and landscape, compared with 6 of 220 before. Not tested on a physical device.
+
 ## 1.2.0
 
 - Raise the minimum iOS version from 13 to 15, and the minimum Flutter version from 3.38 to 3.47, the first release that itself requires iOS 15. Apps on older Flutter versions keep getting 1.1.0.

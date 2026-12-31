@@ -78,6 +78,48 @@ final class RunnerTests: XCTestCase {
     XCTAssertEqual(spanning["activeScreen"] as? String, "inner")
   }
 
+  /// A window can move without a new size, safe area or trait. Its reserved
+  /// regions move with it, so tracking them keeps the placement current.
+  func testMovedWindowUpdatesPlacement() throws {
+    let regionProvider = ReservedRegionProviderFactory.make()
+    guard regionProvider.isSupported else { throw XCTSkip("Requires iOS 27.1") }
+    guard let scene = UIApplication.shared.connectedScenes
+      .compactMap({ $0 as? UIWindowScene }).first
+    else { throw XCTSkip("No window scene.") }
+    let screen = scene.screen.coordinateSpace.bounds
+    let controller = UIViewController()
+    let window = UIWindow(windowScene: scene)
+    var frame = screen
+    frame.size.width = (screen.width / 2).rounded(.down)
+    window.frame = frame
+    window.rootViewController = controller
+    window.isHidden = false
+    defer { window.isHidden = true }
+    let handler = DualScreenStreamHandler(
+      viewController: controller,
+      provider: MockHingeProvider(),
+      regionProvider: regionProvider
+    )
+    var last: [String: Any] = [:]
+    _ = handler.onListen(withArguments: nil) { value in
+      if let event = value as? [String: Any] { last = event }
+    }
+    defer { _ = handler.onCancel(withArguments: nil) }
+
+    let positions = [
+      ("left", 0),
+      ("right", screen.maxX - frame.width),
+      ("unknown", (screen.width - frame.width) / 2),
+      ("left", 0),
+    ]
+    for (placement, x) in positions {
+      window.frame.origin.x = x
+      RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.3))
+      XCTAssertEqual(last["windowPlacement"] as? String, placement)
+      XCTAssertTrue((last as NSDictionary).isEqual(to: handler.currentState))
+    }
+  }
+
   /// UIKit reports the bar edge relative to the layout direction, while the
   /// bar itself stays on the same hardware edge in right-to-left languages.
   func testVerticalBarEdgeIsPhysicalInBothLayoutDirections() throws {

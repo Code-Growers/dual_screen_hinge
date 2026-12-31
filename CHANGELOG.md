@@ -1,3 +1,9 @@
+## 1.2.0
+
+- Raise the minimum iOS version from 13 to 15, and the minimum Flutter version from 3.38 to 3.47, the first release that itself requires iOS 15. Apps on older Flutter versions keep getting 1.1.0.
+- Build the Android part with Android Gradle plugin 9.3.1 and Kotlin 2.4.20, the versions Flutter 3.50 uses.
+- The Dart API and the behavior do not change.
+
 ## 1.1.0
 
 - Add `DualScreenState.verticalBarEdge` (`VerticalBarEdge`): the physical edge where iOS 27.1 places its vertical bar, from `UITraitCollection.verticalBarEdge`, so custom Flutter controls can follow it on iPhone Duo, including the outer edge in Split View.

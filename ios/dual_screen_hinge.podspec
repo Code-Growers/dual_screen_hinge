@@ -2,7 +2,7 @@ require 'open3'
 
 Pod::Spec.new do |s|
   s.name             = 'dual_screen_hinge'
-  s.version          = '1.1.0'
+  s.version          = '1.2.0'
   s.summary          = 'iPhone Duo-first foldable display APIs for Flutter.'
   s.description      = <<-DESC
 Bridges public Android and iOS foldable display APIs to Flutter.
@@ -13,7 +13,7 @@ Bridges public Android and iOS foldable display APIs to Flutter.
   s.source           = { :path => '.' }
   s.source_files = 'dual_screen_hinge/Sources/dual_screen_hinge/**/*.swift'
   s.dependency 'Flutter'
-  s.platform = :ios, '13.0'
+  s.platform = :ios, '15.0'
 
   # Xcode/SDK version numbers do not guarantee that these APIs are present.
   # Inspect the public UIKit declarations for each SDK independently.

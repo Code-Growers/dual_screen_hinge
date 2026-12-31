@@ -71,7 +71,7 @@ if declarations.range(
 let package = Package(
     name: "dual_screen_hinge",
     platforms: [
-        .iOS("13.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "dual-screen-hinge", targets: ["dual_screen_hinge"])

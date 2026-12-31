@@ -19,10 +19,10 @@ supported postures, rear/dual-screen display sessions, or iOS support.
 
 ```yaml
 dependencies:
-  dual_screen_hinge: ^1.1.0
+  dual_screen_hinge: ^1.2.0
 ```
 
-Requires Flutter 3.38+, Dart 3.10+, Android API 21+, or iOS 13+. iPhone Duo
+Requires Flutter 3.47+, Dart 3.13+, Android API 21+, or iOS 15+. iPhone Duo
 hinge telemetry requires a UIKit SDK that declares `UIHingeInteraction`.
 Reserved-region geometry requires an SDK that declares `reservedRegions`.
 CocoaPods and Swift Package Manager detect these APIs automatically; Xcode 27.0
@@ -79,7 +79,7 @@ layout from the hinge angle or fixed iPhone Duo dimensions. See Apple's
 iPhone Duo moves system bars to a side edge, and in Split View each app puts
 them on its outer edge. `verticalBarEdge` reports that edge (iOS 27.1), and
 `windowPlacement` reports whether the window spans the screen or sits on the
-left or right (iOS 13+). Both are physical left/right and `unknown` on Android.
+left or right (iOS). Both are physical left/right and `unknown` on Android.
 
 ```dart
 final state = await DualScreenHinge.instance.currentState();
@@ -124,7 +124,7 @@ app-controlled public session API.
 | Camera/fold avoidance | Flutter `MediaQuery.displayFeatures` | Division and occlusion reserved regions on iOS 27.1 |
 | Inner/outer identity | Only while a Window Area session establishes it | Region and scene evidence; unknown when multitasking is ambiguous |
 | Vertical bar edge | Unsupported (`unknown`) | iOS 27.1 `UITraitCollection.verticalBarEdge` |
-| Window placement | Unsupported (`unknown`) | Window frame in screen coordinates, iOS 13+ |
+| Window placement | Unsupported (`unknown`) | Window frame in screen coordinates |
 | Rear-display transfer | Experimental Window Area API | Unsupported |
 | Dual-screen presentation | Experimental Window Area API + secondary Flutter engine | Unsupported |
 

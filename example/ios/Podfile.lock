@@ -1,5 +1,5 @@
 PODS:
-  - dual_screen_hinge (1.1.0):
+  - dual_screen_hinge (1.2.0):
     - Flutter
   - Flutter (1.0.0)
   - integration_test (0.0.1):
@@ -19,7 +19,7 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
 
 SPEC CHECKSUMS:
-  dual_screen_hinge: a8cbc9ad2e05bdc7e24b351444ad2cf14aeb39de
+  dual_screen_hinge: e15f0b5fbbb6808da8700ee938b4ec65e1cbfa66
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
 
